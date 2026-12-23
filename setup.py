@@ -132,8 +132,8 @@ class CustomInstallCommand(install):
             # Other Linux types are still ignored
 
         if system == "darwin":
-            if "64bit" in arch:
-                return "osx-x86_64"
+            # Both Intel and Apple Silicon are 64-bit. A universal2 wheel
+            # must include both slices, regardless of the build host.
             return "osx-universal_binary"
 
         raise RuntimeError(
